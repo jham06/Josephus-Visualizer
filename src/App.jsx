@@ -35,12 +35,12 @@ function App () {
 
   // Functions for N
   const incrementN = () => {setN(n => Math.min(MAX, n + 1))}; // These parts work to set the numbers for N and K
-  const decrementN = () => {setN(n => Math.max(MAX, Math.max(MIN, n - 1)))} // if not go back to  setK(k + 1) and setK(Math.max(2, k - 1))
+  const decrementN = () => {setN(Math.max(MIN, n - 1))} // if not go back to  setK(k + 1) and setK(Math.max(2, k - 1))
   const resetN = () => {setN(2)} 
 
   // Functions for K
   const incrementK = () => {setK(k => Math.min(MAX, k + 1))}
-  const decrementK = () => {setK(k => Math.max(MAX, Math.max(MIN, k - 1)))}
+  const decrementK = () => {setK(Math.max(MIN, k - 1))}
   const resetK = () => {setK(2)} 
 
   // Now I need to add
