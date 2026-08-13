@@ -6,6 +6,7 @@ import Kth from './kth.jsx'
 import People from './People.jsx'
 
 import {useState, useEffect, useRef} from 'react'
+import { use } from 'react'
 
 /* The initial stages of this project, setting up some variables. */
 
@@ -26,17 +27,21 @@ function App () {
   
   const [k, setK] = useState(2)
 
+  const MIN = 2;
+
+  const MAX = 50; // ok now i can set min and max, so i dont break my fucking code. 
+
   const [speed, setSpeed] = useState(700) // IN this case, the speed is initially 700ms, but the user can speed up if they wish 
 
   // Functions for N
-  const incrementN = () => { setN(n + 1)}; // These parts work to set the numbers for N and K
-  const decrementN = () => { setN(Math.max(2, n - 1));}
-  const resetN = () => { setN(2)} 
+  const incrementN = () => {setN(n => Math.min(MAX, n + 1))}; // These parts work to set the numbers for N and K
+  const decrementN = () => {setN(Math.max(MIN, n - 1))} // if not go back to  setK(k + 1) and setK(Math.max(2, k - 1))
+  const resetN = () => {setN(2)} 
 
   // Functions for K
-  const incrementK = () => { setK(k + 1)}
-  const decrementK = () => {setK(Math.max(2, k - 1))}
-  const resetK = () => { setK(2)} 
+  const incrementK = () => {setK(k => Math.min(MAX, k + 1))}
+  const decrementK = () => {setK(Math.max(MIN, k - 1))}
+  const resetK = () => {setK(2)} 
 
   // Now I need to add
 
@@ -87,8 +92,18 @@ function App () {
      return () => clearInterval(intervalRef.current)
   },[isRunning, eliminate, speed]) // side function, and its option for cleanup 
 
+  /*
+  useEffect( () => {
+    const finalPeople = people.filter(person => person.alive)
+    if (finalPeople.length === 1 && finalPeople.length > 0){
+      console.log(`this is ${finalPeople.length}`)
+      window.alert(`Congratulations Player ${finalPeople[0].id}, you are the last standing survivor!`)
+    }
+  }, [people]) // People is the dependency
+
   // I added eliminate on the dependency array as the isRunning variable correlates witht eh eliminate
 
+    */
   function reset() {
     let resetArr = []
     for (let i = 1; i <= n; i++) {
@@ -111,7 +126,15 @@ function App () {
     /*const finalPeople = people.filter(person => person.alive)
     if (finalPeople.length === 1){
       setPopupOpen(true)
-    } */ // IMPLEMENT POPUP AND WINNING SIGN
+    }  // IMPLEMENT POPUP AND WINNING SIGN */
+
+    function final () {
+      const finalPeople = people.filter(person => person.alive)
+      if (finalPeople.length === 1){
+        return true;
+      }
+    }
+    
     
     const alivePeople = people.filter(person => person.alive) // do this so it doesnt give me a failure 
   return (
@@ -135,13 +158,17 @@ function App () {
                                                                               total={people.length}/>))}
       
       
-      </div>
+      </div >
+
       <div className="bottom-buttons">
         <button className="play-pause" onClick = {() => setisRunning(!isRunning)}>▷ {isRunning ? "Pause" : "Play"}</button>
         <input className = "speed"type="range" min="200" max="2000" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}/> 
         <button className='reset' onClick = {reset}>⟳ Reset</button>
       </div>
-     
+
+      <div className='message'> {final() ? `Congratulations Player ${alivePeople[0].id}, you are the last standing survivor!` : ""}
+
+      </div>
       <hr className='line'></hr>
       <Explanation />
 
