@@ -5,8 +5,7 @@ import Numbers from './Numbers.jsx'
 import Kth from './kth.jsx'
 import People from './People.jsx'
 
-import {useState, useEffect, useRef} from 'react'
-import { use } from 'react'
+import {useState, useEffect, useRef, useCallback} from 'react'
 
 /* The initial stages of this project, setting up some variables. */
 
@@ -18,7 +17,6 @@ import { use } from 'react'
 
 
 function App () {
-  const [isPopupOpen, setPopupOpen] = useState(false);
   const [isRunning, setisRunning] = useState(false) // for the autoplay
 
   const intervalRef = useRef(null)
@@ -56,6 +54,7 @@ function App () {
         }
       newArr.push(temp)
       }
+      setCurrentIdx(0) // a new game always starts counting from player 1
       setPeople(newArr)
   }
 
@@ -63,7 +62,7 @@ function App () {
 
   const [currentIdx, setCurrentIdx] = useState(0);
 
-  function eliminate() {
+  const eliminate = useCallback(() => {
 
     // I need to filter people, use the filter function, also need to get alivePeople.length
 
@@ -80,7 +79,7 @@ function App () {
       setCurrentIdx(remove % (alivePeople.length - 1)); // works so it wraps around. 
     }
     // const newPeople = people.filter(person => !person.alive), reserve for now
-  }
+  }, [people, currentIdx, k]) // only re-create this when the game state changes
 
   useEffect(()=> {
     if (isRunning) {
