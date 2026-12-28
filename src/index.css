@@ -20,6 +20,15 @@
   box-sizing: border-box;
 }
 
+/* hides the scrollbar, the page still scrolls as normal */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none; /* older Safari */
+}
+
 body {
   margin: 0;
   font-family: 'Rajdhani', sans-serif;
