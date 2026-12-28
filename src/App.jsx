@@ -1,5 +1,6 @@
 import './App.css'
 import visual from './assets/image.png'
+import Icon from './Icons.jsx'
 import Explanation from './Explanation.jsx'
 import Numbers from './Numbers.jsx'
 import Kth from './kth.jsx'
@@ -16,14 +17,24 @@ import {useState, useEffect, useRef, useCallback} from 'react'
 //  4. 
 
 
+// The page opens on the original story: Josephus and his 40 soldiers, counting by threes
+const START_N = 41
+const START_K = 3
+
+// Time between eliminations in autoplay, in milliseconds
+const FASTEST = 200
+const SLOWEST = 2000
+
+const makePeople = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, alive: true }))
+
 function App () {
   const [isRunning, setisRunning] = useState(false) // for the autoplay
 
   const intervalRef = useRef(null)
 
-  const [n, setN] = useState(2) // I am moving these variables here because they wont be correctly updated if defined in another file
+  const [n, setN] = useState(START_N) // I am moving these variables here because they wont be correctly updated if defined in another file
   
-  const [k, setK] = useState(2)
+  const [k, setK] = useState(START_K)
 
   const MIN = 2;
 
@@ -34,28 +45,20 @@ function App () {
   // Functions for N
   const incrementN = () => {setN(n => Math.min(MAX, n + 1))}; // These parts work to set the numbers for N and K
   const decrementN = () => {setN(Math.max(MIN, n - 1))} // if not go back to  setK(k + 1) and setK(Math.max(2, k - 1))
-  const resetN = () => {setN(2)} 
+  const resetN = () => {setN(START_N)} 
 
   // Functions for K
   const incrementK = () => {setK(k => Math.min(MAX, k + 1))}
   const decrementK = () => {setK(Math.max(MIN, k - 1))}
-  const resetK = () => {setK(2)} 
+  const resetK = () => {setK(START_K)} 
 
   // Now I need to add
 
-  const [people, setPeople] = useState([]) // Initialize as empty array first, now i should update it
+  const [people, setPeople] = useState(() => makePeople(START_N))
 
   const generate = () => {
-      let newArr = []
-      for (let i = 1; i <= n; i++) {
-      const temp = {
-        id: i,
-        alive: true
-        }
-      newArr.push(temp)
-      }
       setCurrentIdx(0) // a new game always starts counting from player 1
-      setPeople(newArr)
+      setPeople(makePeople(n))
   }
 
    // console.log(people) used to debug
@@ -77,6 +80,7 @@ function App () {
       
       setPeople(people.map(person => person.id === exit.id ? { ...person, alive: false } : person))
       setCurrentIdx(remove % (alivePeople.length - 1)); // works so it wraps around. 
+      if (numAlive === 2) setisRunning(false) // that was the last elimination, so stop autoplay
     }
     // const newPeople = people.filter(person => !person.alive), reserve for now
   }, [people, currentIdx, k]) // only re-create this when the game state changes
@@ -104,15 +108,7 @@ function App () {
 
     */
   function reset() {
-    let resetArr = []
-    for (let i = 1; i <= n; i++) {
-      const temp = { // re-create the array again. 
-        id: i, 
-        alive: true
-        }
-      resetArr.push(temp)
-      }
-    setPeople(resetArr)
+    setPeople(makePeople(n))
 
     setisRunning(false) // since it is reset, it should not be running
     
@@ -138,47 +134,52 @@ function App () {
     const alivePeople = people.filter(person => person.alive) // do this so it doesnt give me a failure 
   return (
     <>
-      <header className="hero">
-        <h1 className="title">Josephus Visualizer</h1>
-        <p className="descrip">The Josephus problem is a famous mathematical puzzle where we imagine N people standing in a circle and starting at position 1, you eliminate every k-th person, counting around the circle until one survivor remains.</p>
-      </header>
+      <main className="stage">
+        <header className="intro">
+          <h1 className="title">Josephus Visualizer</h1>
+          <p className="descrip">People stand in a circle and every k‑th person is eliminated until one is left. Josephus and his 40 soldiers counted by threes.</p>
+        </header>
 
-      <div className="diff">
-        <button className='start' onClick={generate}>⛯ Create</button>
-        <Numbers people = {n} incrementN = {incrementN} decrementN = {decrementN} resetN = {resetN} isRunning={isRunning}/>
-        <Kth steps = {k} incrementK = {incrementK} decrementK = {decrementK} resetK = {resetK} isRunning={isRunning}/>
-    
-        <button className='Next' onClick={eliminate}>▶ Next</button>
-      </div>
-      <div className='PeopleContainer'>
-        <div className='ring'></div>
-        {people.map((person,index) => (<People key={person.id} 
-                                                                              id={person.id} 
-                                                                              alive={person.alive}
-                                                                              index={index}
-                                                                              winner = {alivePeople.length === 1 && person.alive}
-                                                                              total={people.length}/>))}
-        <div className={`message ${final() ? "won" : ""}`} role="status">
-          {people.length === 0 ? "Choose your numbers, then press Create"
-            : final() ? <><strong>Player {alivePeople[0].id}</strong> is the last one standing!</>
-            : <><strong>{alivePeople.length}</strong> of {people.length} still standing</>}
+        <div className="setup">
+          <Numbers people = {n} incrementN = {incrementN} decrementN = {decrementN} resetN = {resetN} isRunning={isRunning}/>
+          <Kth steps = {k} incrementK = {incrementK} decrementK = {decrementK} resetK = {resetK} isRunning={isRunning}/>
+          <button className='start' onClick={generate}>Create</button>
         </div>
-      </div>
 
-      <div className="bottom-buttons">
-        <button className="play-pause" onClick = {() => setisRunning(!isRunning)}>▷ {isRunning ? "Pause" : "Play"}</button>
-        <label className="speed-control">Fast
-          <input className="speed" type="range" aria-label="Autoplay speed" min="200" max="2000" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}/>
-          Slow</label>
-        <button className='reset' onClick = {reset}>⟳ Reset</button>
-      </div>
+        <div className='PeopleContainer'>
+          {people.map((person,index) => (<People key={person.id} 
+                                                 id={person.id} 
+                                                 alive={person.alive}
+                                                 index={index}
+                                                 winner = {alivePeople.length === 1 && person.alive}
+                                                 total={people.length}/>))}
+          <div className={`message ${final() ? "won" : ""}`} role="status">
+            {final() ? <><strong>{alivePeople[0].id}</strong>Player {alivePeople[0].id} survives</>
+              : <><strong>{alivePeople.length}</strong>of {people.length} standing</>}
+          </div>
+        </div>
 
-      <hr className='line'></hr>
-      <Explanation />
+        <div className="playback">
+          <button className="play-pause" disabled={final()} onClick = {() => setisRunning(!isRunning)}>
+            <Icon name={isRunning ? "pause" : "play"} />{isRunning ? "Pause" : "Play"}
+          </button>
+          <button className='Next' disabled={final()} onClick={eliminate}><Icon name="next" />Next</button>
+          <button className='reset' onClick = {reset}><Icon name="undo" />Restart</button>
+          {/* flipped, so dragging right means less waiting and a faster game */}
+          <label className="speed-control">Slow
+            <input className="speed" type="range" aria-label="Autoplay speed" min={FASTEST} max={SLOWEST} value={FASTEST + SLOWEST - speed} onChange={(e) => setSpeed(FASTEST + SLOWEST - Number(e.target.value))}/>
+            Fast</label>
+        </div>
+      </main>
 
-      <img className="romans" src={visual} alt='roman'></img>
+      <section className="story">
+        <Explanation />
+        <figure className="romans">
+          <img src={visual} width="1280" height="1280" loading="lazy" alt="Spiral diagram of 41 soldiers counting by threes, ending with soldiers 16 and 31" />
+        </figure>
+      </section>
 
-      <h3 className='end'>Copyright © 2026 Justin Ham. All rights reserved.</h3>
+      <footer className='end'>Copyright © 2026 Justin Ham. All rights reserved</footer>
     </>
   )
 }

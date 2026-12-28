@@ -13,8 +13,8 @@ The legend tells us he and his 40 soldiers were trapped in a cave by Roman soldi
 ## Features:
 - Set any number of people (N) and steps (K)
 - Step through eliminations one at a time if the user wishes
-- Auto-play feature with adjustable speed (shifting left implies higher speed which is a minimum of 700ms, and shifting right implies slower speed which is a maximum of 2200ms)
-- Alternating glowing green/red circle visualization, and heart/skull emojis that highlights survivng and deceased soldiers.
+- Auto-play feature with adjustable speed (right is faster, down to 200ms per step, and left is slower, up to 2000ms)
+- Each person is a numbered clay lot, which goes dark and cracks when they are eliminated
 - Announcement of survivor when last person standing remains
 - The players are one-indexed to eliminate any confusion.
 
