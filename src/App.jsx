@@ -138,10 +138,11 @@ function App () {
     const alivePeople = people.filter(person => person.alive) // do this so it doesnt give me a failure 
   return (
     <>
-      <h1 className="title">⚔️Josephus Problem Visualizer⚔️</h1>
-      <h2 className="descrip">The Josephus problem is a famous mathematical puzzle where we imagine N people standing in a circle and starting at position 1, you eliminate every k-th person, counting around the circle until one survivor remains.</h2>
+      <header className="hero">
+        <h1 className="title">Josephus Visualizer</h1>
+        <p className="descrip">The Josephus problem is a famous mathematical puzzle where we imagine N people standing in a circle and starting at position 1, you eliminate every k-th person, counting around the circle until one survivor remains.</p>
+      </header>
 
-      <hr className='line'></hr>
       <div className="diff">
         <button className='start' onClick={generate}>⛯ Create</button>
         <Numbers people = {n} incrementN = {incrementN} decrementN = {decrementN} resetN = {resetN} isRunning={isRunning}/>
@@ -149,25 +150,29 @@ function App () {
     
         <button className='Next' onClick={eliminate}>▶ Next</button>
       </div>
-      <div className='PeopleContainer'>{people.map((person,index) => (<People key={person.id} 
+      <div className='PeopleContainer'>
+        <div className='ring'></div>
+        {people.map((person,index) => (<People key={person.id} 
                                                                               id={person.id} 
                                                                               alive={person.alive}
                                                                               index={index}
                                                                               winner = {alivePeople.length === 1 && person.alive}
                                                                               total={people.length}/>))}
-      
-      
-      </div >
+        <div className={`message ${final() ? "won" : ""}`} role="status">
+          {people.length === 0 ? "Choose your numbers, then press Create"
+            : final() ? <><strong>Player {alivePeople[0].id}</strong> is the last one standing!</>
+            : <><strong>{alivePeople.length}</strong> of {people.length} still standing</>}
+        </div>
+      </div>
 
       <div className="bottom-buttons">
         <button className="play-pause" onClick = {() => setisRunning(!isRunning)}>▷ {isRunning ? "Pause" : "Play"}</button>
-        <input className = "speed"type="range" min="200" max="2000" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}/> 
+        <label className="speed-control">Fast
+          <input className="speed" type="range" aria-label="Autoplay speed" min="200" max="2000" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}/>
+          Slow</label>
         <button className='reset' onClick = {reset}>⟳ Reset</button>
       </div>
 
-      <div className='message'> {final() ? `Congratulations Player ${alivePeople[0].id}, you are the last standing survivor!` : ""}
-
-      </div>
       <hr className='line'></hr>
       <Explanation />
 

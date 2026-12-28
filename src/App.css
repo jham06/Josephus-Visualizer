@@ -1,363 +1,289 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
+/* Header: a warm orange glow that fades into the page */
 .hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+  margin: 0 -20px; /* cancels the page padding so the glow reaches both edges */
+  padding: 48px 20px 56px;
+  background: linear-gradient(#8f3a19, #4a2013 55%, var(--bg));
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
-} /* hehe */
 .title {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 5rem;
-  font-weight:400px;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  
-  padding: 20px;
-  font-style: italic;
-  font-size: 50px;
-  text-align: center; 
-  padding: 10px 20px;
-  border-radius: 10px;
-  margin: 0 auto;
+  margin: 0;
+  font-family: 'Grenze Gotisch', serif;
+  font-size: clamp(52px, 10vw, 104px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .descrip {
-  color: #a8b8c8;
-  font-size: 32px;
-  font-weight: 400;
+  max-width: 62ch;
+  margin: 14px auto 0;
+  color: var(--text);
   text-align: center;
-  margin: 0 auto;
-  line-height: 1.6;
+  text-wrap: pretty;
 }
 
-.romans{  
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 50px;
-  width: 650px;
-  height:auto;
-  border: 2px solid rgb(31, 31, 34);
-  border-radius: 10px;
-  
-}
-
-body {
-  font-family: 'Rajdhani', sans-serif;
-  /*background-image: linear-gradient(hsl(240, 44%, 17%), hsl(240, 44%, 7%));*/
-  background-color: #1a1a1a;
-  line-height: 1.6;
-}
-
-.diff {
-  margin-top: 50px;
-  display:flex;
+/* Control bars above and below the circle */
+.diff,
+.bottom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: center;
-  gap: 40px;
-  margin-bottom: 50px;
-  align-items: center
-}
-
-.line {
-  border-top: 3px dashed rgb(5, 5, 5); border-bottom: none; 
-}
-
-.end {
-  text-align: center;
-  margin-top: 50px;
-}
-
-.start{
-  background-color: transparent;
-  color: #a8eeff;
-  border: 2px solid #a8eeff; /* LEts just add some modern UI styling, using ai of course*/
-  font-family:'Rajdhani', sans-serif;
-  width: 120px;
-  height: 40px;
-  text-align: center;
-  border-radius: 6px;
-  font-size: medium;
-  cursor: pointer;
-  font-weight: 700;
-  font-size:larger;
-  letter-spacing: 2px;
-}
-.start:hover {
-  background-color: #a8eeff;
-  color: #0a0a1a;
-  box-shadow: 0 0 10px rgba(168, 238, 255, 0.4);
-}
-
-.Next{
-  background-color: transparent;
-  color: #a8eeff;
-  border: 2px solid #a8eeff; /* LEts just add some modern UI styling, using ai of course*/
-  font-family:'Rajdhani', sans-serif;
-  width: 120px;
-  height: 40px;
-  text-align: center;
-  border-radius: 6px;
-  font-size: medium;
-  cursor: pointer;
-  font-weight: 700;
-  font-size:larger;
-  letter-spacing: 2px;
-}
-.Next:hover {
-  background-color: #a8eeff;
-  color: #0a0a1a;
-  box-shadow: 0 0 10px rgba(168, 238, 255, 0.4);
-}
-
-.PeopleContainer {
-  position: relative;
-  width: 800px;
-  height: 800px;
+  gap: 16px 28px;
+  width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
-  margin-bottom: 10px;
-}
-
-.end {
-    color: #ffffff;
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 20px;
-}
-
-.play-pause {
-  background-color: transparent;
-  color: #a8eeff;
-  border: 2px solid #a8eeff; /* LEts just add some modern UI styling, using ai of course*/
-  font-family:'Rajdhani', sans-serif;
-  width: 120px;
-  height: 40px;
-  text-align: center;
-  border-radius: 6px;
-  font-size: medium;
-  cursor: pointer;
-  font-weight: 700;
-  font-size:larger;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.play-pause:hover {
-  background-color: #a8eeff;
-  color: #0a0a1a;
-  box-shadow: 0 0 10px rgba(168, 238, 255, 0.4);
-}
-.reset {
-  background-color: transparent;
-  color: #a8eeff;
-  border: 2px solid #a8eeff; /* LEts just add some modern UI styling, using ai of course*/
-  font-family:'Rajdhani', sans-serif;
-  width: 120px;
-  height: 40px;
-  text-align: center;
-  border-radius: 6px;
-  font-size: medium;
-  cursor: pointer;
-  font-weight: 700;
-  font-size:larger;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.reset:hover {
-  background-color: #a8eeff;
-  color: #0a0a1a;
-  box-shadow: 0 0 10px rgba(168, 238, 255, 0.4);
+  padding: 16px 24px;
+  /* a leather panel with a bronze rivet in each corner */
+  --rivet: radial-gradient(circle, var(--accent) 0 3px, transparent 3.5px);
+  background:
+    var(--rivet) 6px 6px / 8px 8px no-repeat,
+    var(--rivet) calc(100% - 6px) 6px / 8px 8px no-repeat,
+    var(--rivet) 6px calc(100% - 6px) / 8px 8px no-repeat,
+    var(--rivet) calc(100% - 6px) calc(100% - 6px) / 8px 8px no-repeat,
+    var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 4px;
 }
 
 .bottom-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 280px;
-  margin-top: 30px;
-  margin-bottom: 30px;
+  align-items: center;
 }
 
-.message {
+/* Create is the first thing to press, so it is the only filled button */
+.start {
+  color: #fff3dc;
+  background-color: var(--crimson);
+  border-color: var(--accent);
+}
+
+.start:hover:not(:disabled) {
+  background-color: #bf2c26;
+}
+
+.play-pause {
+  min-width: 112px; /* stops the bar jumping between Play and Pause */
+}
+
+/* People / Steps counters: three buttons joined into one */
+.counter-container {
   text-align: center;
-  color: #ffffff;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 2em;
 }
 
+.count-display {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-button {
+  padding: 0 14px;
+  border-radius: 0;
+}
+
+.counter-button + .counter-button {
+  margin-left: -2px;
+}
+
+.counter-button:hover:not(:disabled) {
+  position: relative; /* lifts the highlighted border above its neighbours */
+}
+
+.counter-button:first-of-type {
+  border-radius: 6px 0 0 6px;
+}
+
+.counter-button:last-of-type {
+  border-radius: 0 6px 6px 0;
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.speed {
+  width: 160px;
+  accent-color: var(--accent);
+}
+
+/* The circle. Everything inside is sized from its width, so it fits any screen */
+.PeopleContainer {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 620px);
+  aspect-ratio: 1;
+  margin: 12px auto;
+}
+
+.ring {
+  position: absolute;
+  inset: 7%;
+  background: radial-gradient(circle, #3a281b, #21160f 70%); /* trampled dirt */
+  border: 3px dashed var(--line);
+  border-radius: 50%;
+}
+
+.person,
+.person-number {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.person {
+  /* shrinks as more people join so they never overlap */
+  --size: min(52px, calc(220cqw / var(--total)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  font-size: calc(var(--size) * 0.46);
+  line-height: 1;
+  background: radial-gradient(circle, #f0cd8b 0 46%, var(--crimson) 48%); /* a round shield */
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.person.dead {
+  background: var(--dead);
+  border-color: var(--line);
+  opacity: 0.75;
+  transform: translate(-50%, -50%) scale(0.7) rotate(180deg); /* shrink and spin when eliminated */
+}
+
+.person.winner {
+  border-color: var(--winner);
+  box-shadow: 0 0 0 4px rgba(255, 211, 102, 0.3);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.person-number {
+  font-size: clamp(9px, 2.9cqw, 17px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.person-number.dead {
+  color: #8d7a61;
+}
+
+.person-number.winner {
+  color: var(--winner);
+}
+
+/* Text in the middle of the circle */
+.message {
+  position: absolute;
+  inset: 24%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.message strong {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(42px, 14cqw, 86px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+}
+
+.message.won strong {
+  font-size: clamp(26px, 8cqw, 50px);
+  color: var(--winner);
+}
+
+/* Explanation */
+.line {
+  max-width: 720px;
+  margin: 56px auto 40px;
+  height: 4px;
+  overflow: visible;
+  border: none;
+  background-color: var(--line);
+  position: relative;
+}
+
+/* turns the divider into a Roman spear */
+.line::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -5px;
+  width: 44px;
+  height: 14px;
+  background-color: var(--accent);
+  clip-path: polygon(0 35%, 30% 0, 100% 50%, 30% 100%, 0 65%);
+}
+
+.middle {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.middle h1 {
+  margin: 32px 0 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.middle h2 {
+  margin: 16px 0 4px;
+  font-size: 21px;
+}
+
+.middle ul {
+  padding-left: 22px;
+}
+
+.middle li {
+  margin-bottom: 8px;
+}
+
+.middle li::marker {
+  color: var(--accent);
+}
+
+.romans {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: 48px auto 0;
+  padding: 20px;
+  background-color: #fff; /* matches the white background of the diagram */
+  border-radius: 4px;
+  filter: sepia(0.5); /* ages the white into parchment */
+}
+
+.end {
+  margin: 48px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* keep formulas on one line when there is room */
+@media (min-width: 600px) {
+  .middle .katex {
+    white-space: nowrap;
+  }
+}
