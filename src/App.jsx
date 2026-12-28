@@ -137,7 +137,7 @@ function App () {
       <main className="stage">
         <header className="intro">
           <h1 className="title">Josephus Visualizer</h1>
-          <p className="descrip">People stand in a circle and every k‑th person is eliminated until one is left. Josephus and his 40 soldiers counted by threes.</p>
+          <p className="descrip">The Josephus problem is a famous mathematical puzzle where we imagine N people standing in a circle and starting at position 1, you eliminate every k-th person, counting around the circle until one survivor remains.</p>
         </header>
 
         <div className="setup">
