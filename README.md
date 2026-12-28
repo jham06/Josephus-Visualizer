@@ -4,7 +4,8 @@ An interactive visualization of the Josephus Problem built in pair with React, V
 
 ## 🔗 Live Demo
 https://josephus-visualizer-qani.vercel.app/
-<img width="850" height="800" alt="image" src="https://github.com/user-attachments/assets/3923f28f-ef03-4673-9a33-68a52f6281be" />
+<img width="900" height="800" alt="image" src="https://github.com/user-attachments/assets/12cdda94-c91e-4965-b8a9-c4cef369eeb8" />
+
 
 ## What is the Josephus Problem?
 The idea was originally inspired by the famous Flavious Josephus, a 1st century Jewish historian and military leader. 
